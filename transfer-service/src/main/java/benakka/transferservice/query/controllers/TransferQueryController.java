@@ -5,16 +5,14 @@ import benakka.transferservice.query.queries.GetAllTransfersQuery;
 import benakka.transferservice.query.queries.GetTransferQuery;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/query/transfers")
+@CrossOrigin(origins = "http://localhost:4200")
 public class TransferQueryController {
     private QueryGateway queryGateway;
 
