@@ -23,18 +23,24 @@ public class BeneficiaryCommandController {
 
     @PostMapping("/add")
     public CompletableFuture<String> addNewBeneficiary(@RequestBody AddNewBeneficiaryRequestDTO request){
+        String rib = validateRib(request.rib()) ?  request.rib() : "";
         CompletableFuture<String> response = commandGateway.send(new AddBeneficiaryCommand(
                 UUID.randomUUID().toString().toString(),
                 request.firstName(),
                 request.lastName(),
-                request.rib(),
+                rib,
                 request.personType()
         ));
         return response;
+    }
+
+    private boolean validateRib(String rib) {
+        return rib != null && rib.matches("\\d{24}");
     }
 
     @GetMapping("/events/{beneficiaryId}")
     public Stream eventStore(@PathVariable String beneficiaryId){
         return eventStore.readEvents(beneficiaryId).asStream();
     }
+
 }
