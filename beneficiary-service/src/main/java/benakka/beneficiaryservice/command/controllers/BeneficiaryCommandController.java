@@ -23,19 +23,14 @@ public class BeneficiaryCommandController {
 
     @PostMapping("/add")
     public CompletableFuture<String> addNewBeneficiary(@RequestBody AddNewBeneficiaryRequestDTO request){
-        String rib = validateRib(request.rib()) ?  request.rib() : "";
         CompletableFuture<String> response = commandGateway.send(new AddBeneficiaryCommand(
                 UUID.randomUUID().toString().toString(),
                 request.firstName(),
                 request.lastName(),
-                rib,
+                request.rib(),
                 request.personType()
         ));
         return response;
-    }
-
-    private boolean validateRib(String rib) {
-        return rib != null && rib.matches("\\d{24}");
     }
 
     @GetMapping("/events/{beneficiaryId}")

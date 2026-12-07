@@ -29,8 +29,17 @@ public class TransferAggregate {
 
     public TransferAggregate(){}
 
+    private boolean valideAmount(double amount){
+        return amount >= 100;
+    }
+
     @CommandHandler
     public TransferAggregate(AddTransferCommand command){
+        if(!valideAmount(command.getAmount())) {
+            throw new IllegalArgumentException(
+                    "Transfer amount must be greater than 100 DH"
+            );
+        }
         log.info("############## AddTransferCommand Received ##############");
         AggregateLifecycle.apply(new TransferCreatedEvent(
                 command.getId(),

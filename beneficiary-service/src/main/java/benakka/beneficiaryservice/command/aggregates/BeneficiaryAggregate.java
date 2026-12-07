@@ -22,8 +22,16 @@ public class BeneficiaryAggregate {
 
     public BeneficiaryAggregate(){}
 
+    private boolean validateRib(String rib) {
+        return rib != null && rib.matches("\\d{24}");
+    }
+
     @CommandHandler
     public BeneficiaryAggregate(AddBeneficiaryCommand command){
+
+        if (!validateRib(command.getRib())) {
+            throw new IllegalArgumentException("Invalid RIB");
+        }
         log.info("############## AddBeneficiaryCommand Received ##############");
         AggregateLifecycle.apply(new BeneficiaryCreatedEvent(
                 command.getId(),
